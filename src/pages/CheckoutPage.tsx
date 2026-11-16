@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
   ShieldCheck, Truck, ArrowLeft, CheckCircle2, Lock, 
@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { CheckoutFormData, OrderConfirmation } from '../types';
+import { trackBeginCheckout } from '../utils/analytics';
 
 export const CheckoutPage: React.FC = () => {
   const { items, subtotal, discountAmount, discountCode, clearCart } = useCart();
@@ -27,6 +28,19 @@ export const CheckoutPage: React.FC = () => {
   const [errors, setErrors] = useState<Partial<Record<keyof CheckoutFormData, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [completedOrder, setCompletedOrder] = useState<OrderConfirmation | null>(null);
+  const hasTrackedCheckoutRef = useRef(false);
+
+  useEffect(() => {
+    if (hasTrackedCheckoutRef.current) return;
+    if (items.length === 0 || completedOrder) return;
+
+    hasTrackedCheckoutRef.current = true;
+    trackBeginCheckout(
+      items,
+      Math.max(0, subtotal - discountAmount),
+      discountCode || undefined
+    );
+  }, [items, subtotal, discountAmount, discountCode, completedOrder]);
 
   // If cart is empty and no order just completed, redirect to shop
   if (items.length === 0 && !completedOrder) {

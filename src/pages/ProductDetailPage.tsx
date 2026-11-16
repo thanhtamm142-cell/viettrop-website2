@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { 
   ArrowLeft, ShoppingBag, Truck, ShieldCheck, MapPin, 
@@ -7,6 +7,7 @@ import {
 import { PRODUCTS } from '../data/products';
 import { ProductCard } from '../components/ProductCard';
 import { useCart } from '../context/CartContext';
+import { trackViewItem } from '../utils/analytics';
 
 export const ProductDetailPage: React.FC = () => {
   const { productId } = useParams<{ productId: string }>();
@@ -15,8 +16,17 @@ export const ProductDetailPage: React.FC = () => {
 
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<'details' | 'origin' | 'nutrition' | 'reviews'>('details');
+  const lastTrackedProductIdRef = useRef<string | null>(null);
 
   const product = PRODUCTS.find((p) => p.id === productId);
+
+  useEffect(() => {
+    if (!product) return;
+    if (lastTrackedProductIdRef.current === product.id) return;
+
+    lastTrackedProductIdRef.current = product.id;
+    trackViewItem(product);
+  }, [product]);
 
   if (!product) {
     return (

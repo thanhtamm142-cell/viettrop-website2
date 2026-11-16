@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { CartItem, Product } from '../types';
+import { trackAddToCart } from '../utils/analytics';
 
 interface CartContextType {
   items: CartItem[];
@@ -65,20 +66,26 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const clearToast = () => setToastMessage(null);
 
   const addToCart = (product: Product, quantity: number = 1) => {
+    if (!product || quantity <= 0 || !Number.isFinite(quantity)) {
+      return;
+    }
+    const safeQuantity = Math.floor(quantity);
+
     setItems((prevItems) => {
       const existing = prevItems.find((item) => item.product.id === product.id);
       if (existing) {
         return prevItems.map((item) =>
           item.product.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
+            ? { ...item, quantity: item.quantity + safeQuantity }
             : item
         );
       } else {
-        return [...prevItems, { product, quantity }];
+        return [...prevItems, { product, quantity: safeQuantity }];
       }
     });
 
-    showToast(`Added ${quantity}x "${product.name}" to cart`);
+    trackAddToCart(product, safeQuantity);
+    showToast(`Added ${safeQuantity}x "${product.name}" to cart`);
   };
 
   const removeFromCart = (productId: string) => {
