@@ -66,8 +66,13 @@ export interface BlogPost {
   readTime: string;
   author: string;
   image: string;
+  imageAlt?: string;
   summary: string;
-  content: string[]; // markdown-like or paragraph array
+  seoTitle?: string;
+  metaDescription?: string;
+  primaryKeyword?: string;
+  secondaryKeywords?: string[];
+  content: string[]; // paragraph array supporting [label](url) links and ## headings
   relatedProductIds: string[];
 }
 

@@ -63,12 +63,13 @@ export const BlogListingPage: React.FC = () => {
 
         {/* Search Input */}
         <div className="relative sm:w-64">
-          <Search className="w-4 h-4 text-[#26352D]/40 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#26352D]/40 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search journal..."
+            aria-label="Search journal articles"
             className="w-full text-xs pl-9 pr-3 py-2 bg-[#FFF9EC] rounded-lg border border-[#26352D]/10 focus:border-[#176B45] focus:outline-none"
           />
         </div>
@@ -85,7 +86,7 @@ export const BlogListingPage: React.FC = () => {
               <Link to={`/blog/${post.slug}`} className="block aspect-16/10 overflow-hidden bg-[#F6EEDC] relative">
                 <img
                   src={post.image}
-                  alt={post.title}
+                  alt={post.imageAlt || post.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                   loading="lazy"
