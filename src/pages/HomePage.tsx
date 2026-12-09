@@ -41,18 +41,18 @@ export const HomePage: React.FC = () => {
               </p>
 
               {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4 pt-2">
                 <Link
                   to="/shop"
-                  className="px-6 py-3.5 bg-[#176B45] hover:bg-[#125537] text-white font-bold text-sm sm:text-base rounded-xl shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 flex items-center gap-2"
+                  className="w-full sm:w-auto justify-center px-7 py-4 bg-[#176B45] hover:bg-[#125537] text-white font-bold text-base rounded-xl shadow-lg shadow-[#176B45]/25 hover:shadow-xl ring-2 ring-[#F5B841]/75 ring-offset-2 ring-offset-[#FFF9EC] transition-all hover:-translate-y-0.5 flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#26352D]"
                 >
-                  <span>Shop Our Fruits</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>Explore Our Products</span>
+                  <ArrowRight className="w-5 h-5 text-[#F5B841] shrink-0" aria-hidden="true" />
                 </Link>
 
                 <Link
                   to="/story"
-                  className="px-6 py-3.5 bg-[#F6EEDC] hover:bg-[#ebdcc0] text-[#26352D] font-bold text-sm sm:text-base rounded-xl transition-all flex items-center gap-2 border border-[#26352D]/10"
+                  className="w-full sm:w-auto justify-center px-6 py-4 bg-[#F6EEDC] hover:bg-[#ebdcc0] text-[#26352D] font-bold text-sm sm:text-base rounded-xl transition-all flex items-center gap-2 border border-[#26352D]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#176B45]"
                 >
                   <span>Discover Our Story</span>
                 </Link>
